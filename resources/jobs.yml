@@ -1,0 +1,67 @@
+resources:
+  jobs:
+    bronze_ingestion_job:
+      name: "Bronze Layer Ingestion"
+      
+      tasks:
+        - task_key: ingest_raw_data
+          notebook_task:
+            notebook_path: ../notebooks/bronze/01_ingest_raw_data.py
+            base_parameters:
+              source_path: "/mnt/raw/data"
+              target_table: "bronze_raw_data"
+          
+          new_cluster:
+            spark_version: "13.3.x-scala2.12"
+            node_type_id: "i3.xlarge"
+            num_workers: 2
+            spark_conf:
+              "spark.databricks.delta.preview.enabled": "true"
+      
+      schedule:
+        quartz_cron_expression: "0 0 2 * * ?"
+        timezone_id: "America/New_York"
+      
+      email_notifications:
+        on_failure:
+          - "team@example.com"
+    
+    silver_transformation_job:
+      name: "Silver Layer Transformation"
+      
+      tasks:
+        - task_key: cleanse_data
+          notebook_task:
+            notebook_path: ../notebooks/silver/01_cleanse_data.py
+            base_parameters:
+              source_table: "bronze_raw_data"
+              target_table: "silver_clean_data"
+          
+          new_cluster:
+            spark_version: "13.3.x-scala2.12"
+            node_type_id: "i3.xlarge"
+            num_workers: 2
+      
+      schedule:
+        quartz_cron_expression: "0 0 4 * * ?"
+        timezone_id: "America/New_York"
+    
+    gold_aggregation_job:
+      name: "Gold Layer Aggregation"
+      
+      tasks:
+        - task_key: create_metrics
+          notebook_task:
+            notebook_path: ../notebooks/gold/01_create_metrics.py
+            base_parameters:
+              source_table: "silver_clean_data"
+              target_table: "gold_daily_metrics"
+          
+          new_cluster:
+            spark_version: "13.3.x-scala2.12"
+            node_type_id: "i3.xlarge"
+            num_workers: 2
+      
+      schedule:
+        quartz_cron_expression: "0 0 6 * * ?"
+        timezone_id: "America/New_York"

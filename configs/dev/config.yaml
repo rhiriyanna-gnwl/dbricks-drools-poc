@@ -1,0 +1,19 @@
+environment: dev
+
+databricks:
+  catalog: dev_catalog
+  schema: drools_poc
+  
+data_paths:
+  bronze: /mnt/bronze/drools_poc
+  silver: /mnt/silver/drools_poc
+  gold: /mnt/gold/drools_poc
+
+logging:
+  level: DEBUG
+  format: opentelemetry
+  log_directory: log/
+
+spark:
+  shuffle_partitions: 200
+  sql_adaptive_enabled: true

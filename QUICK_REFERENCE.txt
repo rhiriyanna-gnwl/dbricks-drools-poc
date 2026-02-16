@@ -1,0 +1,193 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                  DATABRICKS CLI - OAUTH U2M QUICK REFERENCE                  ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ AUTHENTICATION COMMANDS                                                      │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  Login (Default Profile)
+  ─────────────────────────
+  $ databricks auth login --host https://your-workspace.databricks.com
+
+  Login with Named Profile
+  ─────────────────────────
+  $ databricks auth login --host https://workspace.com --profile prod
+
+  Verify Authentication
+  ─────────────────────────
+  $ databricks workspace ls
+
+  View All Profiles
+  ─────────────────────────
+  $ databricks auth profiles
+
+  Show Current Profile
+  ─────────────────────────
+  $ databricks auth env
+
+  Logout
+  ─────────────────────────
+  $ databricks auth logout
+
+  Logout Specific Profile
+  ─────────────────────────
+  $ databricks auth logout --profile prod
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ USING DIFFERENT PROFILES                                                     │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  Set Profile via Environment Variable
+  ─────────────────────────
+  $ export DATABRICKS_CONFIG_PROFILE=prod
+  $ databricks workspace ls
+
+  Set Profile via Command Flag
+  ─────────────────────────
+  $ databricks workspace ls --profile prod
+  $ databricks bundle deploy -t prod --profile prod
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ DATABRICKS ASSET BUNDLES (DAB)                                               │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  Validate Bundle
+  ─────────────────────────
+  $ databricks bundle validate
+
+  Deploy to Dev
+  ─────────────────────────
+  $ databricks bundle deploy -t dev
+
+  Deploy to Prod
+  ─────────────────────────
+  $ DATABRICKS_CONFIG_PROFILE=prod databricks bundle deploy -t prod
+
+  List Jobs
+  ─────────────────────────
+  $ databricks bundle run bronze_ingestion_job
+
+  Destroy Resources
+  ─────────────────────────
+  $ databricks bundle destroy -t dev
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ TROUBLESHOOTING                                                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  Token Expired / Re-authenticate
+  ─────────────────────────
+  $ databricks auth login --host https://your-workspace.databricks.com
+
+  Browser Doesn't Open
+  ─────────────────────────
+  $ databricks auth login --host https://workspace.com --no-browser
+  # Follow the URL and enter the code shown
+
+  Check Configuration File
+  ─────────────────────────
+  $ cat ~/.databrickscfg
+
+  Check Environment Variables
+  ─────────────────────────
+  $ env | grep DATABRICKS
+
+  Debug Mode
+  ─────────────────────────
+  $ databricks workspace ls --debug
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ CONFIGURATION LOCATIONS                                                      │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  Databricks Config File:     ~/.databrickscfg
+  Project Environment File:   .env
+  Bundle Configuration:       databricks.yml
+  Environment Configs:        configs/dev/config.yaml
+                              configs/prod/config.yaml
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ COMMON WORKSPACE COMMANDS                                                    │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  List Workspace Contents
+  ─────────────────────────
+  $ databricks workspace ls /Workspace
+
+  Upload File to Workspace
+  ─────────────────────────
+  $ databricks workspace import file.py /Workspace/path/file.py
+
+  List Clusters
+  ─────────────────────────
+  $ databricks clusters list
+
+  List Jobs
+  ─────────────────────────
+  $ databricks jobs list
+
+  Get Job Run Status
+  ─────────────────────────
+  $ databricks jobs get-run --run-id <run-id>
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ PROJECT-SPECIFIC WORKFLOWS                                                   │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  Setup Project
+  ─────────────────────────
+  $ ./setup.sh
+
+  Validate Directory Structure
+  ─────────────────────────
+  $ ./validate_structure.sh
+
+  Run Tests Locally
+  ─────────────────────────
+  $ pytest test/ -v
+
+  Run Tests with Coverage
+  ─────────────────────────
+  $ pytest --cov=src test/
+
+  Format Code
+  ─────────────────────────
+  $ black src/ test/
+
+  Lint Code
+  ─────────────────────────
+  $ ruff check src/ test/
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ ENVIRONMENT SETUP                                                            │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  Activate Virtual Environment
+  ─────────────────────────
+  $ source .pyvenv/bin/activate
+
+  Set Environment Variables
+  ─────────────────────────
+  $ export ENVIRONMENT=dev
+  $ export DATABRICKS_HOST=https://your-workspace.databricks.com
+
+  Load from .env file
+  ─────────────────────────
+  $ export $(cat .env | xargs)
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ NEED HELP?                                                                   │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  📖 Detailed Auth Guide:        documentation/DATABRICKS_AUTH_U2M.md
+  📖 Development Guide:           documentation/DEVELOPMENT_GUIDE.md
+  📖 Architecture:                documentation/ARCHITECTURE.md
+  📖 Main README:                 README.md
+
+  Online Documentation:
+  • Databricks CLI:              https://docs.databricks.com/dev-tools/cli/
+  • OAuth U2M:                   https://docs.databricks.com/dev-tools/auth.html
+  • Asset Bundles:               https://docs.databricks.com/dev-tools/bundles/
+
+╚══════════════════════════════════════════════════════════════════════════════╝
